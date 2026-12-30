@@ -1,0 +1,11 @@
+- الترجمة مع الفيديو: اختر لغة الترجمة في صفحة الفيديو، وتُحفظ SRT أو VTT بجانب الفيديو بنفس اسمه؛ فشلها لا يفشل الفيديو.
+- الجدولة تبدأ وحدها اختياريًا: مفتاح في الإعدادات (مطفأ افتراضيًا) يطلب صلاحية المنبه الدقيق ويبدأ الطابور في وقته.
+- فتح روابط مواقع الفيديو مباشرة اختياريًا: مفتاح في الإعدادات (مطفأ افتراضيًا) يجعل زاجل يظهر عند فتح روابط يوتيوب وغيرها.
+- جودات AV1 تظهر فقط إن كان هاتفك يدعم دمجها فعليًا.
+- تنبيه صدق: هذا بناء معدّل غير رسمي بتوقيع مختلف عن مفتاح المشروع؛ لا يحدّث فوق إصدار رسمي مستقبلي دون حذف. لم يُجرَّب على هاتف حقيقي بعد.
+
+- Subtitles with the video: pick a subtitle language on the video page; it is saved as SRT or VTT beside the video with the same name, and its failure never fails the video.
+- Optional auto-start scheduling: a Settings switch (off by default) asks for the exact-alarm permission and starts the queue on time.
+- Optional direct link opening: a Settings switch (off by default) lets Zajil appear when opening YouTube and other video-site links.
+- AV1 qualities appear only if your phone actually supports muxing them.
+- Honest note: this is a modified, unofficial build signed with a different key than the project's; it will not update over a future official release without uninstalling. Not tested on a real phone yet.
