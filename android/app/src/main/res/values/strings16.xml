@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="refresh_link_title">تحديث الرابط</string>
+    <string name="refresh_link_hint">نعيد قراءة صفحة المصدر ونجيب رابطًا طازجًا ونكمل من حيث وقف، أو الصق رابطًا محدّثًا بنفسك.</string>
+    <string name="refresh_link_paste">رابط محدّث (اختياري)</string>
+    <string name="refresh_link_go">حدّث وكمل</string>
+    <string name="link_mismatch_title">الرابط الجديد لملف مختلف</string>
+    <string name="link_mismatch_body">حجم الملف أو بصمته اختلفت عن التحميل السابق، فما كملنا عليه حتى لا تختلط البايتات. جرّب رابط نفس الملف، أو احذف التحميل وابدأ من جديد.</string>
+    <string name="visible_part_hint">الملف يظهر بمجلده أثناء التحميل بلاحقة .part وبحجمه الكامل، ويأخذ اسمه النهائي عند الاكتمال.</string>
+    <string name="vault_move">نقل للخزنة الخاصة</string>
+    <string name="recover_folder">استعادة من مجلد التحميلات</string>
+</resources>

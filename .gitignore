@@ -1,0 +1,19 @@
+build/
+.gradle/
+target/
+*.apk
+*.aab
+*.zip
+*.p12
+*.keystore
+signing.properties
+local.properties
+.DS_Store
+__pycache__/
+# Fetched/generated at build time (see BINARY-ASSETS.md)
+android/app/src/main/res/font/*.ttf
+android/app/src/main/assets/blocklists/*.hosts
+android/app/src/main/assets/blocklists/adult.hashes
+android/gradle/wrapper/gradle-wrapper.jar
+.gradle-dist/
+*.hosts

@@ -1,0 +1,30 @@
+Nazzilha 1.0.0 — legal notices
+
+Nazzilha is built on the open-source Zajil Download Manager code
+(https://github.com/motalim-ai/zajil-download-manager), licensed under
+the GNU General Public License v3.0 (GPL-3.0), with modifications:
+a new name, icon and package, a glass style, type folders, and fixes
+for direct-start and sign-in failures. The full GPL-3.0 text ships in
+this app as assets/licenses/GPL-3.0.txt and in the source package.
+
+Other components and their licences (full texts in assets/licenses/
+where the component ships one):
+- yt-dlp — Unlicense (public domain dedication)
+- yt-dlp-ejs — MIT
+- QuickJS-NG — MIT
+- Chaquopy — MIT
+- certifi — MPL-2.0
+- IBM Plex Sans Arabic — SIL Open Font License 1.1
+- Lucide icons — ISC
+- rustls-platform-verifier — Apache-2.0 / MIT
+- AndroidX / Jetpack Compose — Apache-2.0
+- AndroidX Media3 (ExoPlayer) — Apache-2.0
+- Kotlin — Apache-2.0
+- Adult-site block list (hashes only, no readable sites ship in the app):
+  merged 2026-12-26 from HaGeZi dns-blocklists NSFW (GPL-3.0,
+  https://github.com/hagezi/dns-blocklists), ShadowWhisperer BlockLists
+  Adult (Unlicense, https://github.com/ShadowWhisperer/BlockLists) and
+  StevenBlack hosts porn alternates (MIT, with CC BY 4.0 sources credited
+  in that project, https://github.com/StevenBlack/hosts).
+- Platform icons: Simple Icons (CC0-1.0, https://simpleicons.org);
+  brand names and logos remain their owners' trademarks.

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="refresh_link_title">Refresh link</string>
+    <string name="refresh_link_hint">We re-read the source page for a fresh link and continue where it stopped, or paste an updated link yourself.</string>
+    <string name="refresh_link_paste">Updated link (optional)</string>
+    <string name="refresh_link_go">Refresh and continue</string>
+    <string name="link_mismatch_title">The new link is a different file</string>
+    <string name="link_mismatch_body">Its size or validator differs from the earlier download, so we did not resume into it. Try a link to the same file, or delete and start again.</string>
+    <string name="visible_part_hint">The file sits in its folder while downloading with a .part suffix at full size, and takes its final name on completion.</string>
+    <string name="vault_move">Move to private vault</string>
+    <string name="recover_folder">Recover from downloads folder</string>
+</resources>
