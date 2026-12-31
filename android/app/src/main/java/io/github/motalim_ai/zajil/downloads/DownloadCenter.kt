@@ -324,7 +324,7 @@ class DownloadCenter(private val context: Context) {
                 it == picked.video -> "video.${it.ext}"
                 else -> "audio.${it.ext}"
             }
-            Stream(it.id, it.url, name, it.userAgent, video = it == picked.video, total = it.size)
+            Stream(it.id, it.url, name, it.userAgent, video = it == picked.video, total = it.size, referer = it.referer)
         }
         return Triple(hls, dash, streams)
     }
@@ -349,7 +349,10 @@ class DownloadCenter(private val context: Context) {
             // A carousel item (1.8.5) is its own file: no page to read
             // when its turn comes, downloaded directly under its name.
             val direct = entry.directUrl?.takeIf { entry.url == null }
-            browser?.cookies?.takeIf { Finds.sameSite(page, entry.url ?: direct!!) }?.let { linkCookies[id] = it }
+            // A direct carousel file lives on the site's CDN, another
+            // host: the page's cookies are still kept (in memory only;
+            // the engine sends cookies only to their own origin).
+            browser?.cookies?.takeIf { direct != null || Finds.sameSite(page, entry.url ?: direct!!) }?.let { linkCookies[id] = it }
             Download(
                 id = id,
                 url = entry.url ?: direct!!,
@@ -901,7 +904,10 @@ class DownloadCenter(private val context: Context) {
                 requestSize = if (whole) null else 10uL shl 20,
                 cookies = streamCookies[engineId(download.id, i)],
                 cookieUrl = stream.url,
-                referrer = download.page,
+                // The format's own Referer first (TikTok/Instagram image
+                // CDNs refuse without it), else the page, else the
+                // download page's origin (1.9.0).
+                referrer = stream.referer ?: download.page ?: StartFix.originReferrer(download.url),
             )
             val stateFile = stream.stateFile
             if (stateFile != null && File(stateFile).exists() && stale(stream.file, stream.done) &&
@@ -966,7 +972,7 @@ class DownloadCenter(private val context: Context) {
                     }
                 }
                 format.cookieHeader?.let { streamCookies[engineId(id, video.streams.indexOf(stream))] = it }
-                kept.copy(url = format.url, userAgent = format.userAgent)
+                kept.copy(url = format.url, userAgent = format.userAgent, referer = format.referer ?: kept.referer)
             }
             edit(id) { it.copy(video = video.copy(streams = streams, refreshed = true)) }
             // Paused or removed while yt-dlp was asked: nothing starts.

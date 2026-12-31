@@ -271,7 +271,8 @@ private fun Choice(
     val prefs by LocalContext.current.downloads.prefs.prefs.collectAsStateWithLifecycle()
     val heights = remember(info) { VideoChoice.qualities(info) }
     val sounds = remember(info) { VideoChoice.sounds(info) }
-    val soundOnly = remember(info) { VideoChoice.hasSoundOnly(info) }
+    val imageOnlyEarly = remember(info) { VideoChoice.isImageOnly(info) }
+    val soundOnly = remember(info) { !imageOnlyEarly && VideoChoice.hasSoundOnly(info) }
     // The highest quality at or under the one chosen in Settings.
     var height by remember(info) { mutableStateOf(heights.firstOrNull { it <= prefs.videoHeight } ?: heights.lastOrNull()) }
     var sound by remember(info) { mutableStateOf(sounds.firstOrNull()) }
@@ -283,7 +284,7 @@ private fun Choice(
     // source that cannot be ranged (WebM, HLS/DASH) is put to the user
     // before anything starts, never a silent full download.
     val durationMs = info.duration?.let { (it * 1000).toLong() }
-    val canClip = durationMs != null && durationMs >= ClipRange.MIN_VIDEO_MS && !info.live
+    val canClip = !imageOnlyEarly && durationMs != null && durationMs >= ClipRange.MIN_VIDEO_MS && !info.live
     var clipOpen by remember(info) { mutableStateOf(false) }
     var clipRange by remember(info) {
         mutableStateOf(0f..((durationMs ?: 0L) / 1000f).coerceAtLeast(1f))
@@ -343,7 +344,7 @@ private fun Choice(
         }
     }
 
-    if (sounds.isNotEmpty()) SoundRow(sounds, sound) { sound = it }
+    if (!imageOnly && sounds.isNotEmpty()) SoundRow(sounds, sound) { sound = it }
 
     if (height != null && info.subtitles.isNotEmpty()) SubtitleRow(info.subtitles, subtitle) { subtitle = it }
 

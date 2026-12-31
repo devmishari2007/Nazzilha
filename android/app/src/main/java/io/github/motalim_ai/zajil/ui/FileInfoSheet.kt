@@ -202,8 +202,10 @@ fun FileInfoSheet(download: Download, onDismiss: () -> Unit) {
                 }
             } else {
 
-            // Opening is the one prominent way in; the sheet stays behind
-            // the player, so closing it lands back on these options.
+            // Opening is the one prominent way in. The sheet closes
+            // first (1.9.0): it used to stay over the playing video,
+            // so the user had to close it by hand to see the player.
+            // Back from the player lands on the list, not a stuck sheet.
             MainButton(
                 stringResource(
                     when (kind) {
@@ -213,14 +215,14 @@ fun FileInfoSheet(download: Download, onDismiss: () -> Unit) {
                         else -> R.string.open
                     },
                 ),
-                onClick = { openFile(context, current) },
+                onClick = { onDismiss(); openFile(context, current) },
                 modifier = Modifier.fillMaxWidth(),
                 icon = if (isVideo || kind == ViewerKind.Audio) LineIcon.PlayFill else LineIcon.File,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 QuietButton(
                     stringResource(R.string.viewer_open_other),
-                    onClick = { openInOtherApp(context, current) },
+                    onClick = { onDismiss(); openInOtherApp(context, current) },
                     modifier = Modifier.weight(1f), height = 52.dp, icon = LineIcon.Globe,
                 )
                 QuietButton(

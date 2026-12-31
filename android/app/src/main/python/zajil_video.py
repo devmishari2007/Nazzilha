@@ -286,6 +286,7 @@ def formats(url, qjs, updated_yt_dlp=None, cache_dir=None, cookies=None, referer
                 # so the app treats it as one whole file.
                 picture = _largest_picture(info)
                 if picture:
+                    picture["cookie_header"] = ydl.cookiejar.get_cookie_header(picture["url"]) or None
                     found.append(picture)
     except Exception as e:  # yt-dlp's own errors say what went wrong
         timings.setdefault("extract", int((time.monotonic() - started) * 1000))

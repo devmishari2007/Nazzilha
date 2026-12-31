@@ -6,6 +6,13 @@
 - «My info» section in Settings: Dev Mishari, contact links and a GitHub
   button for this repository, with colour icons.
 
+- إصلاح تحميل منشورات الصور (إنستغرام وتيك توك وغيرها): تُعرض الصورة
+  وتُنزَّل فعليًا مع مرجعها وكوكيزها، وزر «فتح» بورقة المعلومات يغلقها
+  قبل فتح المشغّل فلا يشتغل الفيديو خلفها.
+- Photo posts (Instagram, TikTok slideshows and others) now offer and
+  download their pictures with referer/cookies, and «Open» in the info
+  sheet closes it before the player starts.
+
 ## نزّلها 1.8.6 (fork) / Nazzilha 1.8.6
 - إصلاحات تسجيل الدخول داخل التطبيق، ورسالة صريحة للمنشورات الصورية،
   وفتح تسجيل Google بمتصفح الهاتف مع تنبيه أن الجلسة لا تنتقل.

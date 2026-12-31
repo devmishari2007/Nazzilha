@@ -27,6 +27,8 @@ data class Format(
      * page (TikTok's): in memory only, sent to that address only.
      */
     val cookieHeader: String? = null,
+    /** The Referer its address needs (TikTok's image CDN refuses without it). */
+    val referer: String? = null,
 ) {
     val hasVideo get() = vcodec != null && vcodec != "none"
     val hasAudio get() = acodec != null && acodec != "none"
@@ -109,6 +111,7 @@ data class VideoInfo(
                         hls = f.optBoolean("hls"),
                         dash = f.optBoolean("dash"),
                         cookieHeader = f.str("cookie_header"),
+                        referer = f.optJSONObject("http_headers")?.let { it.str("Referer") ?: it.str("referer") },
                     )
                 }
             }
@@ -160,6 +163,7 @@ enum class Container(val ext: String, val mime: String) {
     Jpg("jpg", "image/jpeg"),
     Png("png", "image/png"),
     Webp("webp", "image/webp"),
+    Gif("gif", "image/gif"),
 }
 
 /**
@@ -418,6 +422,10 @@ object VideoChoice {
      * whole file whose height the site does not say (Facebook's «hd»).
      */
     fun qualities(info: VideoInfo): List<Int> {
+        // A photo post (Instagram, TikTok slideshow): one picture choice.
+        // Its formats say vcodec/acodec «none», so the whole-file and
+        // silent-picture paths below never offered them (1.9.0 fix).
+        if (isImageOnly(info)) return listOf(WHOLE)
         // A picture alone counts only with a sound to join it to (Facebook
         // gives VP9 pictures with no sound beside its whole files).
         val pictures = if (hasSoundOnly(info)) info.formats.filter { muxable(it) != null } else emptyList()
@@ -439,10 +447,14 @@ object VideoChoice {
      * signing in, a fresh read (the cache key holds the cookies) shows
      * the video instead when the post really has one.
      */
+    /** A downloadable picture format, however its codecs are said. */
+    fun isImage(f: Format): Boolean =
+        !f.hasDrm && !f.hls && f.ext.lowercase() in setOf("jpg", "jpeg", "png", "webp", "gif")
+
+    fun images(info: VideoInfo): List<Format> = info.formats.filter { isImage(it) }
+
     fun isImageOnly(info: VideoInfo): Boolean =
-        info.formats.isNotEmpty() && info.formats.all {
-            it.ext.lowercase() in setOf("jpg", "jpeg", "png", "webp") && !it.hasAudio
-        }
+        images(info).isNotEmpty() && info.formats.none { it.hasVideo }
 
     /** «Sound only» can be offered: the page has a sound alone. */
     fun hasSoundOnly(info: VideoInfo) = info.formats.any { it.hasAudio && !it.hasVideo && !it.hasDrm && !it.hls }
@@ -452,6 +464,7 @@ object VideoChoice {
      * language. A page of whole files only has its own sound.
      */
     fun sounds(info: VideoInfo): List<Sound> {
+        if (isImageOnly(info)) return listOf(Sound(null, original = true))
         val audios = info.formats.filter { it.hasAudio && !it.hasVideo && !it.hasDrm && !it.hls }
         if (audios.isEmpty()) {
             return if (wholes(info).isNotEmpty() || playlists(info).isNotEmpty()) listOf(Sound(null, original = true)) else emptyList()
@@ -469,6 +482,13 @@ object VideoChoice {
      * to go with it in one container. Null if there is none.
      */
     fun pick(info: VideoInfo, height: Int?, sound: Sound): Picked? {
+        if (isImageOnly(info)) {
+            if (height == null) return null
+            val image = images(info).maxWithOrNull(
+                compareBy<Format> { (it.height ?: 0) }.thenBy { it.size ?: 0 },
+            ) ?: return null
+            return Picked(image, null, containerOf(image.ext))
+        }
         val audios = info.formats.filter { it.hasAudio && !it.hasVideo && !it.hls && it.matches(sound, info) }
         if (height == null) {
             val audio = audios.filter { fits(it, Container.M4a) }.maxWithOrNull(bestSound) ?: return null
@@ -534,6 +554,7 @@ object VideoChoice {
         "jpg", "jpeg" -> Container.Jpg
         "png" -> Container.Png
         "webp" -> Container.Webp
+        "gif" -> Container.Gif
         else -> Container.Mp4
     }
 

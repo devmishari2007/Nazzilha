@@ -23,6 +23,8 @@ data class Stream(
     val finished: Boolean = false,
     /** The visible «.part» file in the final folder (1.6). */
     val visibleUri: String? = null,
+    /** The Referer its address needs (an image CDN's, 1.9.0). */
+    val referer: String? = null,
 ) {
     fun toJson(): JSONObject = JSONObject().apply {
         put("format_id", formatId)
@@ -36,6 +38,7 @@ data class Stream(
         put("total", total)
         put("finished", finished)
         put("visible_uri", visibleUri)
+        put("referer", referer)
     }
 
     companion object {
@@ -51,6 +54,7 @@ data class Stream(
             total = if (o.isNull("total")) null else o.getLong("total"),
             finished = o.optBoolean("finished"),
             visibleUri = o.opt("visible_uri") as? String,
+            referer = o.opt("referer") as? String,
         )
     }
 }

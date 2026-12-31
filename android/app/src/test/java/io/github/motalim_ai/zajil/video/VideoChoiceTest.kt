@@ -333,9 +333,38 @@ class VideoChoiceTest {
     fun a_photo_posts_picture_is_offered_as_a_jpg() {
         val picture = whole("picture", 1080, ext = "jpg")
         val info = info(picture)
-        assertEquals(listOf(1080), VideoChoice.qualities(info))
-        val picked = VideoChoice.pick(info, 1080, Sound(null, original = true))
+        assertEquals(listOf(VideoChoice.WHOLE), VideoChoice.qualities(info))
+        val picked = VideoChoice.pick(info, VideoChoice.WHOLE, Sound(null, original = true))
         assertEquals(Container.Jpg, picked?.container)
         assertEquals("picture", picked?.video?.id)
+    }
+
+    @Test
+    fun an_instagram_photo_with_none_codecs_downloads_as_a_picture() {
+        // As yt-dlp really reports it: vcodec/acodec both «none». The
+        // whole-file and silent-picture paths never offered it, so the
+        // sheet recognised the post and then could not download it.
+        val small = Format("0", "jpg", "none", "none", 640, null, null, 50, null, null, null, "https://i/0", null, false)
+        val large = Format("1", "jpg", "none", "none", 1440, null, null, 200, null, null, null, "https://i/1", null, false)
+        val info = info(small, large)
+        assertTrue(VideoChoice.isImageOnly(info))
+        assertEquals(listOf(VideoChoice.WHOLE), VideoChoice.qualities(info))
+        val picked = VideoChoice.pick(info, VideoChoice.WHOLE, VideoChoice.sounds(info).single())
+        assertEquals("1", picked?.video?.id)
+        assertEquals(Container.Jpg, picked?.container)
+        assertNull(picked?.audio)
+    }
+
+    @Test
+    fun a_tiktok_slideshow_offers_its_pictures_not_only_its_sound() {
+        // Pictures (codecs «none») beside the slideshow's own sound:
+        // only M4A was offered before, never the pictures themselves.
+        val picture = Format("0", "webp", "none", "none", 1080, null, null, 90, null, null, null, "https://i/0", null, false)
+        val info = info(picture, own)
+        assertTrue(VideoChoice.isImageOnly(info))
+        assertEquals(listOf(VideoChoice.WHOLE), VideoChoice.qualities(info))
+        val picked = VideoChoice.pick(info, VideoChoice.WHOLE, VideoChoice.sounds(info).single())
+        assertEquals("0", picked?.video?.id)
+        assertEquals(Container.Webp, picked?.container)
     }
 }
